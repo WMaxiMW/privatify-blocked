@@ -11,8 +11,14 @@ test('one static accessible mark, animation respects reduced motion',()=>{
   assert.match(html,/animation:pulse [\d.]+s ease-in-out infinite alternate/);
   assert.match(html,/--halo:clamp\(2\.5px,\.55vmin,5px\)/);
   const shadows=[...html.matchAll(/drop-shadow\(([^)]*)/g)];
-  assert.equal(shadows.length,6);
-  for(const [,geometry] of shadows) assert.match(geometry,/^0 0 var\(--(?:rim|halo)/);
+  assert.equal(shadows.length,9);
+  for(const [,geometry] of shadows) assert.match(geometry,/^0 0 var\(--(?:rim|halo|bloom)/);
+  assert.equal((html.match(/var\(--bloom\) #ff0000/g)||[]).length,3);
+  assert.equal((html.match(/fill="white"/g)||[]).length,2);
+  for(const color of ['FF6938','FF421C','F82A0B']) {
+    assert.equal(html.split('stop-color="#'+color+'"').length - 1,5);
+  }
+  assert.doesNotMatch(html,/#78B8E7|#3779C6|#2A55AC/i);
   assert.doesNotMatch(html,/#ef5e88|#cb266a|#8f124f/);
   assert.doesNotMatch(html,/<(script|iframe|object|embed|form)|\b(?:src|href)=["']https?:|@import|\bon\w+=/i);
 });

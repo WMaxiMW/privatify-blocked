@@ -16,12 +16,12 @@ main:before,main:after{content:"";position:absolute;inset:0;pointer-events:none;
 main:before{background:radial-gradient(ellipse at center,transparent 38%,#1c030238 75%,#0d0101a6 110%),linear-gradient(118deg,#ff9a5410,transparent 47%,#26030129)}
 main:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:soft-light}
 svg{display:block;width:clamp(90px,21vmin,210px);height:auto;overflow:visible;
- --rim:clamp(1px,.2vmin,2px);--halo:clamp(2.5px,.55vmin,5px);
- filter:drop-shadow(0 0 var(--rim) #ff241acc) drop-shadow(0 0 var(--halo) #fa060588)}
+ --rim:clamp(1px,.21vmin,2px);--halo:clamp(2.5px,.55vmin,5px);--bloom:clamp(6px,1.4vmin,14px);
+ filter:drop-shadow(0 0 var(--rim) #ff2200) drop-shadow(0 0 var(--halo) #ff0000ed) drop-shadow(0 0 var(--bloom) #ff0000cf)}
 @media(prefers-reduced-motion:no-preference){svg{animation:pulse 2.6s ease-in-out infinite alternate}}
 @keyframes pulse{
- from{filter:drop-shadow(0 0 var(--rim) #ff17145c) drop-shadow(0 0 var(--halo) #ff090538)}
- to{filter:drop-shadow(0 0 var(--rim) #ff3726ff) drop-shadow(0 0 var(--halo) #ff0704f5)}}
+ from{filter:drop-shadow(0 0 var(--rim) #ff2b08e6) drop-shadow(0 0 var(--halo) #ff0000ce) drop-shadow(0 0 var(--bloom) #ff000082)}
+ to{filter:drop-shadow(0 0 var(--rim) #ff4821) drop-shadow(0 0 var(--halo) #ff0800) drop-shadow(0 0 var(--bloom) #ff0000)}}
 </style>
 <main role="img" aria-label="Blocked by Privatify">
 <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -35,29 +35,29 @@ svg{display:block;width:clamp(90px,21vmin,210px);height:auto;overflow:visible;
 <path d="M31.4291 11.6881C32.2942 11.9836 32.7224 12.955 32.3571 13.7927L32.2443 14.0515L31.3653 16.3807L21.6521 8.90921C21.6521 8.90921 27.5107 11.4059 30.5146 12.9512L25.1681 9.54974L31.4291 11.6881Z" fill="url(#paint4_linear_11_77)"/>
 <defs>
 <linearGradient id="paint0_linear_11_77" x1="29.168" y1="25.2244" x2="7.85156" y2="25.2244" gradientUnits="userSpaceOnUse">
-<stop stop-color="#78B8E7"/>
-<stop offset="0.567416" stop-color="#3779C6"/>
-<stop offset="1" stop-color="#2A55AC"/>
+<stop stop-color="#FF6938"/>
+<stop offset="0.567416" stop-color="#FF421C"/>
+<stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 <linearGradient id="paint1_linear_11_77" x1="29.6512" y1="24.692" x2="16.3542" y2="24.692" gradientUnits="userSpaceOnUse">
-<stop stop-color="#78B8E7"/>
-<stop offset="0.567416" stop-color="#3779C6"/>
-<stop offset="1" stop-color="#2A55AC"/>
+<stop stop-color="#FF6938"/>
+<stop offset="0.567416" stop-color="#FF421C"/>
+<stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 <linearGradient id="paint2_linear_11_77" x1="26.4014" y1="31.0413" x2="18.313" y2="31.0413" gradientUnits="userSpaceOnUse">
-<stop stop-color="#78B8E7"/>
-<stop offset="0.567416" stop-color="#3779C6"/>
-<stop offset="1" stop-color="#2A55AC"/>
+<stop stop-color="#FF6938"/>
+<stop offset="0.567416" stop-color="#FF421C"/>
+<stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 <linearGradient id="paint3_linear_11_77" x1="20.0361" y1="30.6502" x2="10.3127" y2="30.6502" gradientUnits="userSpaceOnUse">
-<stop stop-color="#78B8E7"/>
-<stop offset="0.567416" stop-color="#3779C6"/>
-<stop offset="1" stop-color="#2A55AC"/>
+<stop stop-color="#FF6938"/>
+<stop offset="0.567416" stop-color="#FF421C"/>
+<stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 <linearGradient id="paint4_linear_11_77" x1="32.4879" y1="12.645" x2="21.6521" y2="12.645" gradientUnits="userSpaceOnUse">
-<stop stop-color="#78B8E7"/>
-<stop offset="0.567416" stop-color="#3779C6"/>
-<stop offset="1" stop-color="#2A55AC"/>
+<stop stop-color="#FF6938"/>
+<stop offset="0.567416" stop-color="#FF421C"/>
+<stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 </defs>
 </svg>
