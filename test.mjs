@@ -32,7 +32,7 @@ test('the mark has no outline and the dot field clears its edge by two diameters
   assert.match(html,/\.mark\{[^}]*width:var\(--diameter\)/);
   assert.match(html,/\.mesh\{[^}]*width:var\(--diameter\);height:var\(--diameter\)/);
   assert.match(mesh,/viewBox="-50 -50 100 100"/);
-  assert.match(mesh,/stroke-linecap="round" stroke-dasharray="0 1" opacity="\.5"/);
+  assert.match(mesh,/stroke-linecap="round" stroke-dasharray="0 1" opacity="\.05"/);
   const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: stroke-width="([\d.]+)")?/g)]
     .map(([,r,n,w])=>({radius:Number(r),pitch:2*Math.PI*r/n,size:Number(w||5.8)}));
   const first=rings[0];
