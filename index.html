@@ -11,17 +11,18 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#260504}
 main{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;
- background:radial-gradient(ellipse at 50% 48%,#781b16 0%,#59100e 37%,#3b0908 66%,#210504 87%,#140302 100%)}
+ background:radial-gradient(ellipse at 50% 48%,#3a0606 0%,#500d0c 35%,#370806 65%,#200404 87%,#130202 100%)}
 main:before,main:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 main:before{background:radial-gradient(ellipse at center,transparent 38%,#1c030238 75%,#0d0101a6 110%),linear-gradient(118deg,#ff9a5410,transparent 47%,#26030129)}
 main:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:soft-light}
 svg{display:block;width:clamp(90px,21vmin,210px);height:auto;overflow:visible;
- --rim:clamp(1px,.21vmin,2px);--halo:clamp(2.5px,.55vmin,5px);--bloom:clamp(6px,1.4vmin,14px);
- filter:drop-shadow(0 0 var(--rim) #ff2200) drop-shadow(0 0 var(--halo) #ff0000ed) drop-shadow(0 0 var(--bloom) #ff0000cf)}
+ --rim:clamp(1px,.21vmin,2px);--halo:clamp(2.5px,.55vmin,5px);--bloom:clamp(5px,1.15vmin,11px);--aura:clamp(10px,2.35vmin,23px);
+ filter:drop-shadow(0 0 var(--rim) #ff3510) drop-shadow(0 0 var(--halo) #ff0500) drop-shadow(0 0 var(--bloom) #ff0000df) drop-shadow(0 0 var(--aura) #ff0000ad)}
+svg path[fill^="url"]{paint-order:stroke;stroke:#7a1002;stroke-width:.21;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){svg{animation:pulse 2.6s ease-in-out infinite alternate}}
 @keyframes pulse{
- from{filter:drop-shadow(0 0 var(--rim) #ff2b08e6) drop-shadow(0 0 var(--halo) #ff0000ce) drop-shadow(0 0 var(--bloom) #ff000082)}
- to{filter:drop-shadow(0 0 var(--rim) #ff4821) drop-shadow(0 0 var(--halo) #ff0800) drop-shadow(0 0 var(--bloom) #ff0000)}}
+ from{filter:drop-shadow(0 0 var(--rim) #ff2b08fa) drop-shadow(0 0 var(--halo) #ff0500df) drop-shadow(0 0 var(--bloom) #ff00008c) drop-shadow(0 0 var(--aura) #ff000030)}
+ to{filter:drop-shadow(0 0 var(--rim) #ff4821) drop-shadow(0 0 var(--halo) #ff0800) drop-shadow(0 0 var(--bloom) #ff0000) drop-shadow(0 0 var(--aura) #ff0000)}}
 </style>
 <main role="img" aria-label="Blocked by Privatify">
 <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
