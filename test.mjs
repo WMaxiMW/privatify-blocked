@@ -8,13 +8,13 @@ test('one static accessible mark, animation respects reduced motion',()=>{
   assert.ok(Buffer.byteLength(html)<8500);
   assert.match(html,/<svg .*viewBox=/);
   assert.match(html,/prefers-reduced-motion:no-preference/);
-  assert.match(html,/animation:pulse [\d.]+s ease-in-out infinite alternate/);
+  assert.match(html,/animation:pulse 6s ease-in-out infinite\}/);
   assert.match(html,/--halo:clamp\(2\.5px,\.55vmin,5px\)/);
   const shadows=[...html.matchAll(/drop-shadow\(([^)]*)/g)];
   assert.equal(shadows.length,12);
   for(const [,geometry] of shadows) assert.match(geometry,/^0 0 var\(--(?:rim|halo|bloom|aura)/);
-  assert.match(html,/from\{filter:.*var\(--aura\) #ff000030\)/);
-  assert.match(html,/to\{filter:.*var\(--aura\) #ff0000\)/);
+  assert.match(html,/0%,50%,100%\{filter:.*var\(--aura\) #ff000030\)/);
+  assert.match(html,/25%\{filter:.*var\(--aura\) #ff0000\)/);
   assert.equal((html.match(/var\(--bloom\) #ff0000/g)||[]).length,3);
   assert.equal((html.match(/fill="white"/g)||[]).length,2);
   for(const color of ['FF6938','FF421C','F82A0B']) {
@@ -23,6 +23,15 @@ test('one static accessible mark, animation respects reduced motion',()=>{
   assert.doesNotMatch(html,/#78B8E7|#3779C6|#2A55AC/i);
   assert.doesNotMatch(html,/#ef5e88|#cb266a|#8f124f/);
   assert.doesNotMatch(html,/<(script|iframe|object|embed|form)|\b(?:src|href)=["']https?:|@import|\bon\w+=/i);
+});
+test('all browser assets are embedded in index.html',()=>{
+  assert.match(html,/<link rel="icon" href="data:,">/);
+  assert.doesNotMatch(html,/\b(?:srcset|poster)\s*=|@import|@font-face/i);
+  const decoded=html.replace(/data:image\/svg\+xml,[^"]+/g,svg=>decodeURIComponent(svg));
+  for (const [,ref] of decoded.matchAll(/(?:\b(?:src|href)\s*=\s*|\burl\(\s*)["']?([^"')\s>]+)/gi)) {
+    assert.match(ref,/^(?:#|data:)/);
+    if (ref.startsWith('#')) assert.ok(decoded.includes('id="'+ref.slice(1)+'"')||decoded.includes("id='"+ref.slice(1)+"'"));
+  }
 });
 test('the larger mark has no outline and the dot field clears its edge by one diameter',()=>{
   const mark=html.match(/<svg class="mark"[\s\S]*?<\/svg>/)?.[0];
@@ -33,16 +42,21 @@ test('the larger mark has no outline and the dot field clears its edge by one di
   assert.match(html,/\.mark\{[^}]*width:var\(--diameter\)/);
   assert.match(html,/\.mesh\{[^}]*width:var\(--diameter\);height:var\(--diameter\)/);
   assert.match(mesh,/viewBox="-50 -50 100 100"/);
-  assert.match(mesh,/stroke-linecap="round" stroke-dasharray="0 1" opacity="\.05"/);
-  const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: stroke-width="([\d.]+)")?/g)]
+  assert.match(mesh,/stroke-linecap="round" stroke-dasharray="0 1" opacity="\.03"/);
+  const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: style="--dot:([\d.]+)")?/g)]
     .map(([,r,n,w])=>({radius:Number(r),pitch:2*Math.PI*r/n,size:Number(w||5.8)}));
   const first=rings[0];
   const scale=Number(mesh.match(/<g transform="scale\(([\d.]+)\)"/)[1]);
   const diameter=100;
   assert.equal((first.radius-first.size/2)*scale-diameter/2,diameter);
+  assert.match(html,/@media\(max-width:599px\),\(max-height:599px\) and \(max-width:999px\)/);
+  const mobileScale=Number(html.match(/\.mesh\{--scale:([\d.]+)\}/)[1]);
+  const mobileRadius=Number(html.match(/\.mesh>g>circle:first-child\{r:([\d.]+)px\}/)[1]);
+  assert.equal(mobileScale,1.3);
+  assert.equal((mobileRadius-first.size*mobileScale/2)*scale-diameter/2,diameter);
   assert.ok(rings.at(-1).radius>800);
   for (const [i,ring] of rings.entries()) {
-    assert.ok(ring.pitch>ring.size);
+    assert.ok(ring.pitch>ring.size*mobileScale);
     if (i>0) {
       assert.ok(ring.radius>rings[i-1].radius && ring.size>=rings[i-1].size);
       if (ring.size<5.8) assert.ok(ring.pitch<rings[i-1].pitch);
