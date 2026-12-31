@@ -43,8 +43,8 @@ test('the larger mark has no outline and the dot field clears its edge by one di
   assert.match(html,/\.mesh\{[^}]*width:var\(--diameter\);height:var\(--diameter\)/);
   assert.match(mesh,/viewBox="-50 -50 100 100"/);
   assert.match(mesh,/stroke-linecap="round" stroke-dasharray="0 1" opacity="\.03"/);
-  const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: style="--dot:([\d.]+)")?/g)]
-    .map(([,r,n,w])=>({radius:Number(r),pitch:2*Math.PI*r/n,size:Number(w||5.8)}));
+  const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: style="--dot:([\d.]+)(?:;--step:([\d.]+))?")?/g)]
+    .map(([,r,n,w,step])=>({radius:Number(r),count:Number(n),pitch:2*Math.PI*r/n,size:Number(w||5.8),step:Number(step||2)}));
   const first=rings[0];
   const scale=Number(mesh.match(/<g transform="scale\(([\d.]+)\)"/)[1]);
   const diameter=100;
@@ -52,11 +52,21 @@ test('the larger mark has no outline and the dot field clears its edge by one di
   assert.match(html,/@media\(max-width:599px\),\(max-height:599px\) and \(max-width:999px\)/);
   const mobileScale=Number(html.match(/\.mesh\{--scale:([\d.]+)\}/)[1]);
   const mobileRadius=Number(html.match(/\.mesh>g>circle:first-child\{r:([\d.]+)px\}/)[1]);
-  assert.equal(mobileScale,1.3);
+  assert.equal(mobileScale,2.2);
+  assert.match(html,/\.mesh circle:nth-of-type\(even\)\{display:none\}/);
+  assert.match(html,/stroke-dasharray:0 var\(--step,2\)/);
   assert.equal((mobileRadius-first.size*mobileScale/2)*scale-diameter/2,diameter);
   assert.ok(rings.at(-1).radius>800);
   for (const [i,ring] of rings.entries()) {
-    assert.ok(ring.pitch>ring.size*mobileScale);
+    assert.ok(ring.pitch>ring.size);
+    if (i%2===0) {
+      // Round caps on each visible ring must meet the seam at a whole dot interval.
+      const count=ring.count/ring.step;
+      assert.ok(Math.abs(count-Math.round(count))<.001);
+      const clearance=ring.pitch*ring.step-ring.size*mobileScale;
+      assert.ok(clearance>ring.pitch-ring.size*1.3);
+      if (i>=2) assert.ok(ring.radius-rings[i-2].radius>ring.size*mobileScale);
+    }
     if (i>0) {
       assert.ok(ring.radius>rings[i-1].radius && ring.size>=rings[i-1].size);
       if (ring.size<5.8) assert.ok(ring.pitch<rings[i-1].pitch);
