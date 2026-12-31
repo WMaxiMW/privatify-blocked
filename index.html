@@ -11,21 +11,22 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#260504}
 main{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;
- background:radial-gradient(ellipse at 50% 48%,#3a0606 0%,#500d0c 35%,#370806 65%,#200404 87%,#130202 100%)}
+ --diameter:16vmin;--diameter:min(16vw,16dvh);
+ background:radial-gradient(ellipse at 50% 48%,#641411 0%,#500d0c 35%,#370806 65%,#200404 87%,#130202 100%)}
 main:before,main:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 main:before{background:radial-gradient(ellipse at center,transparent 38%,#1c030238 75%,#0d0101a6 110%),linear-gradient(118deg,#ff9a5410,transparent 47%,#26030129)}
 main:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:soft-light}
-svg{display:block;width:clamp(90px,21vmin,210px);height:auto;overflow:visible;
+.mesh{position:absolute;width:var(--diameter);height:var(--diameter);overflow:visible;pointer-events:none;z-index:-1}
+.mark{display:block;width:var(--diameter);height:auto;overflow:visible;
  --rim:clamp(1px,.21vmin,2px);--halo:clamp(2.5px,.55vmin,5px);--bloom:clamp(5px,1.15vmin,11px);--aura:clamp(10px,2.35vmin,23px);
  filter:drop-shadow(0 0 var(--rim) #ff3510) drop-shadow(0 0 var(--halo) #ff0500) drop-shadow(0 0 var(--bloom) #ff0000df) drop-shadow(0 0 var(--aura) #ff0000ad)}
-svg path[fill^="url"]{paint-order:stroke;stroke:#7a1002;stroke-width:.21;stroke-linejoin:round}
-@media(prefers-reduced-motion:no-preference){svg{animation:pulse 2.6s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:no-preference){.mark{animation:pulse 2.6s ease-in-out infinite alternate}}
 @keyframes pulse{
  from{filter:drop-shadow(0 0 var(--rim) #ff2b08fa) drop-shadow(0 0 var(--halo) #ff0500df) drop-shadow(0 0 var(--bloom) #ff00008c) drop-shadow(0 0 var(--aura) #ff000030)}
  to{filter:drop-shadow(0 0 var(--rim) #ff4821) drop-shadow(0 0 var(--halo) #ff0800) drop-shadow(0 0 var(--bloom) #ff0000) drop-shadow(0 0 var(--aura) #ff0000)}}
 </style>
 <main role="img" aria-label="Blocked by Privatify">
-<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg class="mark" aria-hidden="true" viewBox=".423828 .419914 39.160172 39.160172" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M27.7098 27.4322C28.207 27.4322 28.6156 27.3677 28.951 27.2653C29.0283 27.2416 29.0996 27.2157 29.168 27.189C28.7278 28.2937 27.9368 29.623 26.6005 31.1965C25.8169 31.0532 24.9178 30.7385 23.9091 30.2512C21.869 29.2659 19.4339 27.5949 16.6556 25.2761C14.5504 23.3231 11.7031 21.2564 7.85156 19.2523C7.85156 19.2523 10.7995 20.4296 14.4901 21.6293C15.1328 21.838 15.7449 22.1319 16.3106 22.5016C22.2354 26.3748 25.6981 27.4322 27.7098 27.4322Z" fill="url(#paint0_linear_11_77)"/>
 <path d="M24.5828 26.5464C22.3391 25.783 19.5749 24.3278 16.3542 22.2156C21.9626 23.9176 28.3696 25.2695 28.8893 22.7683C28.8893 22.7683 30.2858 24.0007 29.2974 26.8425C29.1727 26.9071 29.0264 26.9678 28.8545 27.019C27.8335 27.3224 26.3965 27.1633 24.5828 26.5464Z" fill="url(#paint1_linear_11_77)"/>
 <path d="M22.619 35.1331C22.619 35.1331 22.468 31.538 18.313 26.9495C22.1022 29.8802 24.6719 31.0741 26.4014 31.4278C25.4321 32.5416 24.1938 33.7745 22.619 35.1331Z" fill="url(#paint2_linear_11_77)"/>
@@ -61,6 +62,62 @@ svg path[fill^="url"]{paint-order:stroke;stroke:#7a1002;stroke-width:.21;stroke-
 <stop offset="1" stop-color="#F82A0B"/>
 </linearGradient>
 </defs>
+</svg>
+<svg class="mesh" aria-hidden="true" viewBox="-50 -50 100 100" fill="none" stroke="#080002" stroke-linecap="round" stroke-dasharray="0 1" opacity=".5">
+<circle r="250.5" pathLength="92" stroke-width="1"/>
+<circle r="267" pathLength="105" stroke-width="1.35"/>
+<circle r="282.5" pathLength="119" stroke-width="1.8"/>
+<circle r="297" pathLength="135" stroke-width="2.35"/>
+<circle r="310.5" pathLength="153" stroke-width="3"/>
+<circle r="323" pathLength="170" stroke-width="3.75"/>
+<circle r="335" pathLength="184" stroke-width="4.5"/>
+<circle r="346.5" pathLength="194" stroke-width="5.15"/>
+<circle r="358" pathLength="204" stroke-width="5.55"/>
+<g stroke-width="5.8">
+<circle r="369.5" pathLength="211"/>
+<circle r="381" pathLength="218"/>
+<circle r="392.5" pathLength="225"/>
+<circle r="404" pathLength="232"/>
+<circle r="415.5" pathLength="239"/>
+<circle r="427" pathLength="246"/>
+<circle r="438.5" pathLength="253"/>
+<circle r="450" pathLength="260"/>
+<circle r="461.5" pathLength="267"/>
+<circle r="473" pathLength="274"/>
+<circle r="484.5" pathLength="281"/>
+<circle r="496" pathLength="288"/>
+<circle r="507.5" pathLength="295"/>
+<circle r="519" pathLength="302"/>
+<circle r="530.5" pathLength="309"/>
+<g id="band">
+<circle r="542" pathLength="316"/>
+<circle r="553.5" pathLength="323"/>
+<circle r="565" pathLength="330"/>
+<circle r="576.5" pathLength="337"/>
+<circle r="588" pathLength="344"/>
+<circle r="599.5" pathLength="351"/>
+<circle r="611" pathLength="358"/>
+<circle r="622.5" pathLength="365"/>
+<circle r="634" pathLength="372"/>
+<circle r="645.5" pathLength="379"/>
+<circle r="657" pathLength="386"/>
+<circle r="668.5" pathLength="393"/>
+<circle r="680" pathLength="400"/>
+<circle r="691.5" pathLength="407"/>
+<circle r="703" pathLength="414"/>
+<circle r="714.5" pathLength="421"/>
+<circle r="726" pathLength="428"/>
+<circle r="737.5" pathLength="435"/>
+<circle r="749" pathLength="442"/>
+<circle r="760.5" pathLength="449"/>
+<circle r="772" pathLength="456"/>
+<circle r="783.5" pathLength="463"/>
+<circle r="795" pathLength="470"/>
+<circle r="806.5" pathLength="477"/>
+<circle r="818" pathLength="484"/>
+</g>
+<use href="#band" transform="scale(1.53)"/>
+</g>
 </svg>
 </main>
 </html>
