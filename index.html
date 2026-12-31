@@ -4,20 +4,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#8f124f">
+<meta name="theme-color" content="#410909">
 <link rel="icon" href="data:,">
 <title>Blocked by Privatify</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#810c47}
+html,body{margin:0;min-height:100%;background:#260504}
 main{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;
- background:radial-gradient(ellipse at 48% 45%,#ef5e88 0%,#cb266a 42%,#99114f 71%,#490b31 120%)}
+ background:radial-gradient(ellipse at 50% 48%,#781b16 0%,#59100e 37%,#3b0908 66%,#210504 87%,#140302 100%)}
 main:before,main:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-main:before{background:radial-gradient(ellipse at center,transparent 40%,#3a001c42 77%,#21061a9e 120%),linear-gradient(114deg,#ffcb8526,transparent 42%,#53043530)}
+main:before{background:radial-gradient(ellipse at center,transparent 38%,#1c030238 75%,#0d0101a6 110%),linear-gradient(118deg,#ff9a5410,transparent 47%,#26030129)}
 main:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:soft-light}
-svg{display:block;width:clamp(90px,21vmin,210px);height:auto;filter:drop-shadow(0 6px 10px #9b001f66) drop-shadow(0 0 26px #ff102966)}
-@media(prefers-reduced-motion:no-preference){svg{animation:pulse 3.4s ease-in-out infinite alternate}}
-@keyframes pulse{from{filter:drop-shadow(0 6px 10px #9b001f66) drop-shadow(0 0 10px #ff102922)}to{filter:drop-shadow(0 8px 15px #b80021bb) drop-shadow(0 0 36px #ff0015f5)}}
+svg{display:block;width:clamp(90px,21vmin,210px);height:auto;overflow:visible;
+ --rim:clamp(1px,.2vmin,2px);--halo:clamp(2.5px,.55vmin,5px);
+ filter:drop-shadow(0 0 var(--rim) #ff241acc) drop-shadow(0 0 var(--halo) #fa060588)}
+@media(prefers-reduced-motion:no-preference){svg{animation:pulse 2.6s ease-in-out infinite alternate}}
+@keyframes pulse{
+ from{filter:drop-shadow(0 0 var(--rim) #ff17145c) drop-shadow(0 0 var(--halo) #ff090538)}
+ to{filter:drop-shadow(0 0 var(--rim) #ff3726ff) drop-shadow(0 0 var(--halo) #ff0704f5)}}
 </style>
 <main role="img" aria-label="Blocked by Privatify">
 <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">

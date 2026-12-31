@@ -8,6 +8,12 @@ test('one static accessible mark, animation respects reduced motion',()=>{
   assert.ok(Buffer.byteLength(html)<8500);
   assert.match(html,/<svg .*viewBox=/);
   assert.match(html,/prefers-reduced-motion:no-preference/);
+  assert.match(html,/animation:pulse [\d.]+s ease-in-out infinite alternate/);
+  assert.match(html,/--halo:clamp\(2\.5px,\.55vmin,5px\)/);
+  const shadows=[...html.matchAll(/drop-shadow\(([^)]*)/g)];
+  assert.equal(shadows.length,6);
+  for(const [,geometry] of shadows) assert.match(geometry,/^0 0 var\(--(?:rim|halo)/);
+  assert.doesNotMatch(html,/#ef5e88|#cb266a|#8f124f/);
   assert.doesNotMatch(html,/<(script|iframe|object|embed|form)|\b(?:src|href)=["']https?:|@import|\bon\w+=/i);
 });
 test('no storage, replay, redirects or reflection',async()=>{
