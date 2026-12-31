@@ -24,11 +24,12 @@ test('one static accessible mark, animation respects reduced motion',()=>{
   assert.doesNotMatch(html,/#ef5e88|#cb266a|#8f124f/);
   assert.doesNotMatch(html,/<(script|iframe|object|embed|form)|\b(?:src|href)=["']https?:|@import|\bon\w+=/i);
 });
-test('the mark has no outline and the dot field clears its edge by two diameters',()=>{
+test('the larger mark has no outline and the dot field clears its edge by one diameter',()=>{
   const mark=html.match(/<svg class="mark"[\s\S]*?<\/svg>/)?.[0];
   const mesh=html.match(/<svg class="mesh"[\s\S]*?<\/svg>/)?.[0];
   assert.ok(mark && mesh);
   assert.doesNotMatch(mark+html.match(/<style>[\s\S]*?<\/style>/)[0],/\bstroke\s*[:=]/);
+  assert.match(html,/--diameter:33vmin;--diameter:min\(33vw,33dvh\)/);
   assert.match(html,/\.mark\{[^}]*width:var\(--diameter\)/);
   assert.match(html,/\.mesh\{[^}]*width:var\(--diameter\);height:var\(--diameter\)/);
   assert.match(mesh,/viewBox="-50 -50 100 100"/);
@@ -36,7 +37,9 @@ test('the mark has no outline and the dot field clears its edge by two diameters
   const rings=[...mesh.matchAll(/<circle r="([\d.]+)" pathLength="(\d+)"(?: stroke-width="([\d.]+)")?/g)]
     .map(([,r,n,w])=>({radius:Number(r),pitch:2*Math.PI*r/n,size:Number(w||5.8)}));
   const first=rings[0];
-  assert.equal(first.radius-first.size/2-50,200);
+  const scale=Number(mesh.match(/<g transform="scale\(([\d.]+)\)"/)[1]);
+  const diameter=100;
+  assert.equal((first.radius-first.size/2)*scale-diameter/2,diameter);
   assert.ok(rings.at(-1).radius>800);
   for (const [i,ring] of rings.entries()) {
     assert.ok(ring.pitch>ring.size);
